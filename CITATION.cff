@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this portfolio project, please cite it as below."
+title: "Texas Wastewater and COVID-19 Hospitalization Early-Warning Analysis"
+type: software
+authors:
+  - family-names: Gor
+    given-names: Kira
+    suffix: BDS, MPH
+version: 1.0.0
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/gorkira28/tx-wastewater-hospitalization-early-warning"

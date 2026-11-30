@@ -1,0 +1,17 @@
+{
+  "overlap_start": "2026-04-18",
+  "overlap_end": "2026-11-07",
+  "overlap_weeks": 30,
+  "median_sites_reporting": 27.0,
+  "site_range": [
+    6,
+    56
+  ],
+  "strongest_lag_weeks": 0,
+  "strongest_pearson_r": 0.888,
+  "strongest_spearman_rho": 0.86,
+  "paired_weeks_at_strongest_lag": 30,
+  "strongest_change_lag_weeks": 2,
+  "strongest_change_pearson_r": 0.365,
+  "paired_change_weeks_at_strongest_lag": 27
+}
