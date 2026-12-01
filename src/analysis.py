@@ -36,6 +36,7 @@ def build_weekly(min_stream_samples: int = 12) -> None:
 
 
 def lag_table(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.set_index("week_ending").sort_index().asfreq("W-SAT")
     rows = []
     for lag in range(-3, 5):
         # Positive lag: wastewater at week t is compared with admissions at t + lag.
@@ -43,17 +44,18 @@ def lag_table(df: pd.DataFrame) -> pd.DataFrame:
             "wastewater": df["wastewater_signal_z"],
             "admissions": df["covid_admissions_per_100k"].shift(-lag),
         }).dropna()
+        estimable = len(pair) >= 3 and pair.nunique().min() > 1
         rows.append({
             "lag_weeks": lag,
             "n_weeks": len(pair),
-            "pearson_r": pearsonr(pair["wastewater"], pair["admissions"]).statistic,
-            "spearman_rho": spearmanr(pair["wastewater"], pair["admissions"]).statistic,
+            "pearson_r": pearsonr(pair["wastewater"], pair["admissions"]).statistic if estimable else np.nan,
+            "spearman_rho": spearmanr(pair["wastewater"], pair["admissions"]).statistic if estimable else np.nan,
         })
     return pd.DataFrame(rows)
 
 
 def change_lag_table(df: pd.DataFrame) -> pd.DataFrame:
-    changed = df.copy()
+    changed = df.set_index("week_ending").sort_index().asfreq("W-SAT").rename_axis("week_ending").reset_index()
     changed["wastewater_signal_z"] = changed["wastewater_signal_z"].diff()
     changed["covid_admissions_per_100k"] = changed["covid_admissions_per_100k"].diff()
     return lag_table(changed)
@@ -79,19 +81,44 @@ def main() -> None:
     change_lags.to_csv(TABLES / "change_lag_correlations.csv", index=False)
     best_change = change_lags.loc[change_lags["pearson_r"].idxmax()]
 
-    # Sensitivity: repeat after requiring stronger statewide reporting coverage.
-    sens_rows = []
+    # Mask the wastewater value only. Hospital observations retain their dates.
+    coverage_tables = []
     for minimum_sites in [5, 10, 15, 20]:
-        subset = merged[merged["sites_reporting"] >= minimum_sites].copy()
-        if len(subset) < 12:
-            continue
-        lt = lag_table(subset)
-        b = lt.loc[lt["pearson_r"].idxmax()]
-        sens_rows.append({"minimum_sites": minimum_sites, **b.to_dict()})
-    sensitivity = pd.DataFrame(sens_rows)
+        masked = merged.copy()
+        masked.loc[masked["sites_reporting"] < minimum_sites, "wastewater_signal_z"] = np.nan
+        coverage_tables.append(lag_table(masked).assign(minimum_sites=minimum_sites))
+    sensitivity = pd.concat(coverage_tables, ignore_index=True)
     sensitivity.to_csv(TABLES / "coverage_sensitivity.csv", index=False)
+    shared_weeks = merged.set_index("week_ending").asfreq("W-SAT")
+    shared_weeks["admissions_two_weeks_later"] = shared_weeks["covid_admissions_per_100k"].shift(-2)
+    comparison = []
+    for threshold in (5, 10, 15, 20):
+        pairs = shared_weeks.loc[shared_weeks["sites_reporting"] >= threshold, [
+            "wastewater_signal_z", "covid_admissions_per_100k", "admissions_two_weeks_later"
+        ]].dropna()
+        correlations = pairs.corr()["wastewater_signal_z"]
+        comparison.append({
+            "minimum_sites": threshold, "n_weeks": len(pairs),
+            "same_week_r": correlations["covid_admissions_per_100k"],
+            "two_week_lead_r": correlations["admissions_two_weeks_later"],
+        })
+    pd.DataFrame(comparison).to_csv(TABLES / "matched_week_comparison.csv", index=False)
 
     plt.style.use("seaborn-v0_8-whitegrid")
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+    for minimum_sites, group in sensitivity.groupby("minimum_sites"):
+        if minimum_sites in (5, 10):
+            ax.plot(group["lag_weeks"], group["pearson_r"], marker="o", lw=2,
+                    label=f"At least {minimum_sites} reporting sites")
+    ax.set(title="The strongest lag depends on wastewater coverage",
+           xlabel="Calendar lag in weeks (positive = wastewater leads)",
+           ylabel="Pearson correlation", xticks=list(range(-3, 5)))
+    ax.legend(frameon=False, loc="lower center")
+    fig.text(.02, .015, "Thresholds of 10, 15 and 20 sites retain the same wastewater weeks in this snapshot.",
+             fontsize=9, color=GREY)
+    fig.tight_layout(rect=[0, .045, 1, 1])
+    fig.savefig(FIGURES / "coverage_lag_sensitivity.png", dpi=180)
+    plt.close(fig)
     fig, ax = plt.subplots(figsize=(12, 6.5))
     ax.plot(merged["week_ending"], merged["wastewater_signal_z"], color=BLUE, lw=2.5,
             marker="o", ms=4, label="Wastewater signal (within-site standardized)")

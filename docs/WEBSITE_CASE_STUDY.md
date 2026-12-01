@@ -12,10 +12,10 @@ I combined 18,116 CDC wastewater records with 30 weekly hospital-admission recor
 
 ## What I found
 
-Wastewater and admissions were strongly aligned, but their full-window correlation peaked in the same week (*r* = 0.888), not at a clear lead. Week-to-week changes showed only modest evidence of a two-week lead (*r* = 0.365). Restricting to weeks with at least 10 sites strengthened a two-week level association, but that result depends on the coverage rule.
+Across 30 weeks the strongest level correlation was same-week (*r* = 0.888). For week-to-week changes, the largest correlation was 0.365 at two weeks. On the same 26 wastewater weeks with sufficient coverage and both hospital observations available, the two-week correlation was 0.912 and the same-week value was 0.908.
 
 ## Why it matters
 
 The project shows how to evaluate an attractive early-warning claim without overselling it. Wastewater added useful situational awareness during this period, but the short, autocorrelated series is not enough to validate a stand-alone forecast for hospital demand.
 
-**Deliverables:** reproducible CDC API acquisition, DuckDB transformation pipeline, Python lead–lag analysis, coverage sensitivity checks, QA tests, and three publication-ready figures.
+The repository includes CDC acquisition code, DuckDB transformations, Python analysis, calendar alignment checks and four figures. A SAS Studio replication independently pairs calendar dates and calculates Pearson correlations. Runtime verification in SAS is pending.

@@ -12,7 +12,7 @@ This reproducible analysis combines Texas SARS-CoV-2 wastewater samples from CDC
 
 The two signals were strongly aligned during the 30 overlapping weeks from April 18 through November 7, 2026, but the full-window correlation was strongest **in the same week** (Pearson *r* = 0.888; Spearman ρ = 0.860), not at a clear lead.
 
-When the analysis used week-to-week changes to reduce the influence of shared trend and serial autocorrelation, the strongest positive correlation occurred with wastewater two weeks earlier, but it was only modest (*r* = 0.365; 27 paired weeks). A coverage-restricted level analysis also favored a two-week lead, yet this result depends on excluding low-coverage weeks.
+Week-to-week changes had their highest correlation at a two-week lead (*r* = 0.365, 27 pairs). Among the same 26 wastewater weeks with at least 10 sites and both hospital observations available, the two-week and same-week level correlations were 0.912 and 0.908.
 
 **Decision interpretation:** wastewater was a useful complementary situational-awareness signal in this window, but these data do not support treating it as a stand-alone two-week forecast for hospital demand.
 
@@ -49,7 +49,13 @@ CDC cautions that concentrations should not be directly compared across sampling
 | Strongest level correlation | Same week, *r* = 0.888 |
 | Rank-based check at same week | Spearman ρ = 0.860 |
 | Strongest week-to-week change correlation | Wastewater leads by 2 weeks, *r* = 0.365 |
-| Coverage ≥10 sites sensitivity | Wastewater leads by 2 weeks, *r* = 0.923 (levels; 26 weeks) |
+| Coverage ≥10 sites, identical wastewater weeks | Same week: *r* = 0.908. Two weeks later: *r* = 0.912. 26 weeks |
+
+![Lead–lag curves by minimum wastewater site coverage](outputs/figures/coverage_lag_sensitivity.png)
+
+The calendar-aligned sensitivity analysis corrects an earlier version that dropped low-coverage weeks before shifting the series. See the [revision notes](docs/CALENDAR_LAG_REVIEW.md) for the correction and validation.
+
+The [SAS Studio replication](sas/README.md) independently constructs date pairs and runs PROC CORR on the weekly input. The project includes a Python comparison command for 48 SAS outputs. The reference calculations have been independently checked in Python, and a SAS runtime check is pending.
 
 The high level correlations across adjacent lags partly reflect smooth, autocorrelated epidemic curves. The weaker change correlation is an important guardrail against presenting a visually aligned time series as a validated forecasting model.
 

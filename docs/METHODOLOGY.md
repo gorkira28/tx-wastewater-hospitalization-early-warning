@@ -36,12 +36,13 @@ Correlations are computed for lags −3 through +4 weeks. The primary table uses
 
 ## Sensitivity analysis
 
-The level analysis is repeated after requiring at least 5, 10, 15, or 20 wastewater sites in each included week. This addresses the substantial range in weekly coverage. These thresholds were pre-specified in code and are reported together rather than selecting only the strongest result.
+The level analysis repeats the calculation at minimum coverage thresholds of 5, 10, 15 and 20 sites. Low-coverage wastewater observations are masked on a continuous Saturday-ending calendar. Hospital values stay on their original dates. The full lag grid reports paired sample sizes. A separate comparison uses the same wastewater weeks for both the same-week and two-week hospital outcomes to isolate changes in timing from changes in the sample.
 
 ## Interpretation guardrails
 
 - Similar correlations at adjacent lags are expected for smooth, autocorrelated epidemic curves.
 - A maximum correlation in a short series is exploratory and subject to selection optimism.
+- Standardization uses data from the retrospective extract, including measurements after some study weeks. Forecast evaluation would require historical data vintages and normalization fitted only on data available at each forecast date.
 - The coverage-restricted result cannot be generalized to low-coverage periods.
 - Correlation is not causation and does not estimate clinical risk.
 - A deployable forecast would require multiple seasons, rolling-origin validation, calibration, error metrics, and comparison against an admissions-only baseline.

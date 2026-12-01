@@ -1,17 +1,14 @@
-Can wastewater data give public-health teams an earlier view of hospital burden?
+What happens to a two-week lead when a surveillance series skips a week?
 
-I tested that question using Texas SARS-CoV-2 wastewater surveillance and confirmed COVID-19 hospital admissions from the CDC.
+I revisited a Texas portfolio project using CDC wastewater and COVID-19 hospital-admission data. Two weeks in the 30-week study had fewer than 10 wastewater sites reporting. Dropping those rows before shifting the series meant some comparisons no longer represented the intended number of calendar weeks.
 
-The analysis combined 18,116 wastewater records with 30 weekly hospital-admission records. I used DuckDB SQL to build an assay-aware weekly signal, then Python to test lead–lag correlations, week-to-week changes, and reporting-coverage sensitivity.
+The revised Python analysis keeps every Saturday on the calendar and masks wastewater observations below the coverage cutoff. I also compared both lags on the same 26 wastewater weeks. The correlations were 0.908 in the same week and 0.912 two weeks later. Across all 30 weeks, the level correlation peaked in the same week.
 
-The finding was more nuanced than a simple “yes.”
+For a surveillance team, I'd use the two sources together to interpret what's happening now. I'd want multiple seasons and a prospective comparison with an admissions-only baseline before using wastewater to forecast hospital demand.
 
-Wastewater and hospital admissions moved together strongly, but their full-window correlation was highest in the same week (r = 0.888). After looking at week-to-week changes to reduce the influence of shared trend and autocorrelation, the strongest two-week lead relationship was only modest (r = 0.365).
+The repository includes the Python and DuckDB workflow and a SAS Studio program that repeats the date pairing and Pearson correlations. The SAS program is ready for a runtime check.
 
-My takeaway: wastewater can strengthen situational awareness, but this short 2026 series does not justify treating it as a stand-alone forecast for hospital demand.
+Project link:
+https://github.com/gorkira28/tx-wastewater-hospitalization-early-warning
 
-That distinction matters in surveillance analytics. A strong-looking chart is not the same as a validated early-warning model.
-
-Project repository: https://github.com/gorkira28/tx-wastewater-hospitalization-early-warning
-
-#PublicHealth #Epidemiology #HealthcareAnalytics #WastewaterSurveillance #Python #SQL #DataQuality
+#Epidemiology #PublicHealth #WastewaterSurveillance
