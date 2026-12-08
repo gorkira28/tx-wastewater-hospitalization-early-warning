@@ -1,5 +1,9 @@
 # Texas Wastewater and Hospital Burden
 
+### How the two-week estimates performed
+
+Over 15 evaluation weeks, adding wastewater reduced average absolute error from 0.443 to 0.405 admissions per 100,000 compared with an admissions-only regression. Carrying forward the current admissions rate yielded the lowest error, 0.296. The comparison uses a frozen CDC extract and assumes prior admission rates were available by each forecast date. Python results have an independent numerical check, and the SAS Studio replication is ready for a runtime check.
+
 **Python · DuckDB SQL · CDC NWSS · CDC NHSN · time-series surveillance**
 
 ## The question

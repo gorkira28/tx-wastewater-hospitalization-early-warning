@@ -1,14 +1,11 @@
-What happens to a two-week lead when a surveillance series skips a week?
+Could wastewater improve a two-week estimate of COVID-19 admissions in Texas?
 
-I revisited a Texas portfolio project using CDC wastewater and COVID-19 hospital-admission data. Two weeks in the 30-week study had fewer than 10 wastewater sites reporting. Dropping those rows before shifting the series meant some comparisons no longer represented the intended number of calendar weeks.
+For my portfolio project, I compared three approaches on the same 15 evaluation weeks using CDC data. Adding wastewater to a regression reduced the average absolute error from 0.443 to 0.405 admissions per 100,000. Carrying forward the current admissions rate had the lowest error at 0.296.
 
-The revised Python analysis keeps every Saturday on the calendar and masks wastewater observations below the coverage cutoff. I also compared both lags on the same 26 wastewater weeks. The correlations were 0.908 in the same week and 0.912 two weeks later. Across all 30 weeks, the level correlation peaked in the same week.
+That second comparison changed how I'd present the result. If a hospital team already has its latest admissions rate, I'd want to show that a more complicated model can improve on it before asking the team to rely on one.
 
-For a surveillance team, I'd use the two sources together to interpret what's happening now. I'd want multiple seasons and a prospective comparison with an admissions-only baseline before using wastewater to forecast hospital demand.
+The project includes the Python analysis, a chart of the weekly estimates and a SAS Studio replication program. The data come from a frozen extract, so a live evaluation would need to account for when each source actually reports.
 
-The repository includes the Python and DuckDB workflow and a SAS Studio program that repeats the date pairing and Pearson correlations. The SAS program is ready for a runtime check.
-
-Project link:
 https://github.com/gorkira28/tx-wastewater-hospitalization-early-warning
 
-#Epidemiology #PublicHealth #WastewaterSurveillance
+#Epidemiology #PublicHealth #HealthData

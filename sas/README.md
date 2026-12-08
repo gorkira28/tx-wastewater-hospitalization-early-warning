@@ -1,5 +1,11 @@
 # Replicate the calendar-lag analysis in SAS
 
+## Two-week estimate benchmark
+
+Upload the same weekly CSV described below and run [two_week_backtest.sas](two_week_backtest.sas) as a separate SAS Studio program. Set its folder path at the top. The program checks dates and counts, builds training sets by exact outcome date, fits two regressions per origin with PROC REG and exports `sas_two_week_estimates.csv`. Compare that export with the Python estimates using `python src/compare_backtest.py path/to/sas_two_week_estimates.csv`. Expect 28 scored rows across both thresholds. [PROC REG reference](https://documentation.sas.com/api/collections/pgmsascdc/v_033/docsets/statug/content/reg.pdf?locale=en#page=26)
+
+## Calendar-lag correlations
+
 This SAS Studio program starts with the same analysis-ready public CDC weekly file as Python. It independently checks the dates and case-admission rates, constructs changes and lagged pairs by exact dates, computes Pearson correlations with PROC CORR, and exports 48 results with paired-week counts. It uses the Python and DuckDB workflow only for the upstream weekly input. Python also reports Spearman estimates.
 
 1. In [SAS OnDemand for Academics](https://www.sas.com/en_us/software/on-demand-for-academics.html), open SAS Studio if your account and intended use are eligible.

@@ -57,6 +57,10 @@ The calendar-aligned sensitivity analysis corrects an earlier version that dropp
 
 The [SAS Studio replication](sas/README.md) independently constructs date pairs and runs PROC CORR on the weekly input. The project includes a Python comparison command for 48 SAS outputs. The reference calculations have been independently checked in Python, and a SAS runtime check is pending.
 
+### Two-week estimate benchmark
+
+On 15 scored weeks, the average absolute error was **0.296 admissions per 100,000** when carrying forward the current rate, **0.443** for admissions-only regression, and **0.405** for admissions plus wastewater. The carry-forward rule also had the lowest error at the 10-site cutoff. See the [benchmark methods and review checklist](docs/TWO_WEEK_BENCHMARK.md) and the [estimate chart](outputs/figures/two_week_backtest.png).
+
 The high level correlations across adjacent lags partly reflect smooth, autocorrelated epidemic curves. The weaker change correlation is an important guardrail against presenting a visually aligned time series as a validated forecasting model.
 
 ![Weekly reporting coverage](outputs/figures/reporting_coverage.png)
